@@ -120,7 +120,7 @@ class TestSandHeadsWind(object):
         }
         hourly_winds = sh_wind._calc_hourly_winds(raw_data)
         timestamp = hourly_winds[0][0]
-        assert timestamp == arrow.get(2014, 2, 7, 10).to('PST')
+        assert timestamp == arrow.get(2014, 2, 7, 10).to('America/Vancouver')
 
     def test_calc_hourly_winds_cross_wind(self, sh_wind):
         cross_strait_dir = math.degrees(sh_wind.STRAIT_HEADING) + 90
@@ -210,7 +210,7 @@ class TestYVRCloudFraction(object):
         }
         hourly_cf = yvr_cf._calc_hourly_cloud_fraction(raw_data)
         timestamp = hourly_cf[0][0]
-        assert timestamp == arrow.get(2014, 2, 10, 18).to('PST')
+        assert timestamp == arrow.get(2014, 2, 10, 18).to('America/Vancouver')
 
     def test_calc_cloud_fraction_tot_cld_amt(self, yvr_cf):
         raw_data = {

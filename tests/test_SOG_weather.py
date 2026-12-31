@@ -88,14 +88,29 @@ class TestSOGWeatherCommandBase(object):
 @pytest.mark.usefixture('sh_wind')
 class TestSandHeadsWind(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, sh_wind):
+    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, sh_wind, monkeypatch):
+        def fake_calc_hourly_winds(raw_data):
+            return []
+
+        def fake_output_results(data):
+            return None
+
+        monkeypatch.setattr(sh_wind, '_calc_hourly_winds', fake_calc_hourly_winds)
+        monkeypatch.setattr(sh_wind, 'output_results', fake_output_results)
         sh_wind.log = mock.Mock()
         sh_wind.handle_msg('body')
         sh_wind.log.debug.assert_called_once_with('body')
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_driver_mgr(self, mock_DM, sh_wind):
-        sh_wind.output_results = mock.Mock()
+    def test_handle_msg_driver_mgr(self, mock_DM, sh_wind, monkeypatch):
+        def fake_calc_hourly_winds(raw_data):
+            return []
+
+        def fake_output_results(data):
+            return None
+
+        monkeypatch.setattr(sh_wind, '_calc_hourly_winds', fake_calc_hourly_winds)
+        monkeypatch.setattr(sh_wind, 'output_results', fake_output_results)
         sh_wind.handle_msg('body')
         mock_DM.assert_called_once_with(
             namespace='ecget.get_data',
@@ -105,8 +120,15 @@ class TestSandHeadsWind(object):
         )
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_get_data(self, mock_DM, sh_wind):
-        sh_wind.output_results = mock.Mock()
+    def test_handle_msg_get_data(self, mock_DM, sh_wind, monkeypatch):
+        def fake_calc_hourly_winds(raw_data):
+            return []
+
+        def fake_output_results(data):
+            return None
+
+        monkeypatch.setattr(sh_wind, '_calc_hourly_winds', fake_calc_hourly_winds)
+        monkeypatch.setattr(sh_wind, 'output_results', fake_output_results)
         sh_wind.handle_msg('body')
         mock_DM().driver.get_data.assert_called_once_with(
             'avg_wnd_spd_10m_mt58-60', 'avg_wnd_dir_10m_mt58-60',
@@ -150,13 +172,19 @@ class TestSandHeadsWind(object):
 @pytest.mark.usefixture('yvr_cf')
 class TestYVRCloudFraction(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_cf):
+    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_cf, monkeypatch):
+        def fake_output_results(data):
+            return None
+
+        mock_DM().driver.get_data.return_value = {}
+        monkeypatch.setattr(yvr_cf, 'output_results', fake_output_results)
         yvr_cf.log = mock.Mock()
         yvr_cf.handle_msg('body')
         yvr_cf.log.debug.assert_called_once_with('body')
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_driver_mgr(self, mock_DM, yvr_cf):
+        mock_DM.return_value.driver.get_data.return_value = {}
         yvr_cf.output_results = mock.Mock()
         yvr_cf.handle_msg('body')
         mock_DM.assert_called_once_with(
@@ -168,12 +196,14 @@ class TestYVRCloudFraction(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter(self, mock_DM, yvr_cf):
+        mock_DM().driver.get_data.return_value = {}
         yvr_cf.output_results = mock.Mock()
         yvr_cf.handle_msg('body')
         assert mock_DM().driver.filter.called
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter_passes_msg(self, mock_DM, yvr_cf):
+        mock_DM().driver.get_data.return_value = {}
         yvr_cf.output_results = mock.Mock()
         mock_DM().driver.filter.return_value = 'body'
         yvr_cf.handle_msg('body')
@@ -190,6 +220,7 @@ class TestYVRCloudFraction(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_get_data(self, mock_DM, yvr_cf):
+        mock_DM().driver.get_data.return_value = {}
         yvr_cf.output_results = mock.Mock()
         yvr_cf.handle_msg('body')
         mock_DM().driver.get_data.assert_called_once_with(
@@ -235,13 +266,19 @@ class TestYVRCloudFraction(object):
 @pytest.mark.usefixture('yvr_air_temp')
 class TestYVRAirTemperature(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_air_temp):
+    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_air_temp, monkeypatch):
+        def fake_output_results(data):
+            return None
+
+        mock_DM().driver.get_data.return_value = {}
+        monkeypatch.setattr(yvr_air_temp, 'output_results', fake_output_results)
         yvr_air_temp.log = mock.Mock()
         yvr_air_temp.handle_msg('body')
         yvr_air_temp.log.debug.assert_called_once_with('body')
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_driver_mgr(self, mock_DM, yvr_air_temp):
+        mock_DM.return_value.driver.get_data.return_value = {}
         yvr_air_temp.output_results = mock.Mock()
         yvr_air_temp.handle_msg('body')
         mock_DM.assert_called_once_with(
@@ -253,12 +290,14 @@ class TestYVRAirTemperature(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter(self, mock_DM, yvr_air_temp):
+        mock_DM().driver.get_data.return_value = {}
         yvr_air_temp.output_results = mock.Mock()
         yvr_air_temp.handle_msg('body')
         assert mock_DM().driver.filter.called
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter_passes_msg(self, mock_DM, yvr_air_temp):
+        mock_DM().driver.get_data.return_value = {}
         yvr_air_temp.output_results = mock.Mock()
         mock_DM().driver.filter.return_value = 'body'
         yvr_air_temp.handle_msg('body')
@@ -273,6 +312,7 @@ class TestYVRAirTemperature(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_get_data(self, mock_DM, yvr_air_temp):
+        mock_DM().driver.get_data.return_value = {}
         yvr_air_temp.output_results = mock.Mock()
         yvr_air_temp.handle_msg('body')
         mock_DM().driver.get_data.assert_called_once_with('air_temp')
@@ -314,13 +354,19 @@ class TestYVRAirTemperature(object):
 @pytest.mark.usefixture('yvr_rel_hum')
 class TestYVRRelativeHumidity(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
-    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_rel_hum):
+    def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_rel_hum, monkeypatch):
+        def fake_output_results(data):
+            return None
+
+        mock_DM().driver.get_data.return_value = {}
+        monkeypatch.setattr(yvr_rel_hum, 'output_results', fake_output_results)
         yvr_rel_hum.log = mock.Mock()
         yvr_rel_hum.handle_msg('body')
         yvr_rel_hum.log.debug.assert_called_once_with('body')
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_driver_mgr(self, mock_DM, yvr_rel_hum):
+        mock_DM.return_value.driver.get_data.return_value = {}
         yvr_rel_hum.output_results = mock.Mock()
         yvr_rel_hum.handle_msg('body')
         mock_DM.assert_called_once_with(
@@ -332,12 +378,14 @@ class TestYVRRelativeHumidity(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter(self, mock_DM, yvr_rel_hum):
+        mock_DM().driver.get_data.return_value = {}
         yvr_rel_hum.output_results = mock.Mock()
         yvr_rel_hum.handle_msg('body')
         assert mock_DM().driver.filter.called
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_filter_passes_msg(self, mock_DM, yvr_rel_hum):
+        mock_DM().driver.get_data.return_value = {}
         yvr_rel_hum.output_results = mock.Mock()
         mock_DM().driver.filter.return_value = 'body'
         yvr_rel_hum.handle_msg('body')
@@ -352,6 +400,7 @@ class TestYVRRelativeHumidity(object):
 
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_get_data(self, mock_DM, yvr_rel_hum):
+        mock_DM().driver.get_data.return_value = {}
         yvr_rel_hum.output_results = mock.Mock()
         yvr_rel_hum.handle_msg('body')
         mock_DM().driver.get_data.assert_called_once_with('rel_hum')

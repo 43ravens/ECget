@@ -112,7 +112,7 @@ class SandHeadsWind(SOGWeatherCommandBase):
         self.output_results(hourly_winds)
 
     def _calc_hourly_winds(self, raw_data):
-        timestamp = arrow.get(raw_data['timestamp']).to('PST')
+        timestamp = arrow.get(raw_data['timestamp']).to('America/Vancouver')
         speed = float(raw_data['avg_wnd_spd_10m_mt58-60']['value'])
         direction = float(raw_data['avg_wnd_dir_10m_mt58-60']['value'])
         # Convert speed from km/hr to m/s
@@ -166,7 +166,7 @@ class YVRAirTemperature(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )
@@ -174,7 +174,7 @@ class YVRAirTemperature(SOGWeatherCommandBase):
             return
         raw_data = mgr.driver.get_data('air_temp')
         try:
-            timestamp = arrow.get(raw_data['timestamp']).to('PST')
+            timestamp = arrow.get(raw_data['timestamp']).to('America/Vancouver')
             air_temp = float(raw_data['air_temp']['value'])
             hourly_air_temp = [(timestamp, air_temp)]
         except KeyError:
@@ -217,7 +217,7 @@ class YVRCloudFraction(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )
@@ -232,7 +232,7 @@ class YVRCloudFraction(SOGWeatherCommandBase):
 
     def _calc_hourly_cloud_fraction(self, raw_data):
         try:
-            timestamp = arrow.get(raw_data['timestamp']).to('PST')
+            timestamp = arrow.get(raw_data['timestamp']).to('America/Vancouver')
         except KeyError:
             return []
         layers_total = 0
@@ -267,7 +267,7 @@ class YVRRelativeHumidity(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )
@@ -275,7 +275,7 @@ class YVRRelativeHumidity(SOGWeatherCommandBase):
             return
         raw_data = mgr.driver.get_data('rel_hum')
         try:
-            timestamp = arrow.get(raw_data['timestamp']).to('PST')
+            timestamp = arrow.get(raw_data['timestamp']).to('America/Vancouver')
             rel_hum = float(raw_data['rel_hum']['value'])
             hourly_rel_hum = [(timestamp, rel_hum)]
         except KeyError:

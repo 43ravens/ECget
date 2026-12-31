@@ -10,7 +10,7 @@ channels:
 dependencies:
   - beautifulsoup4
   - pip
-  - python=3.6
+  - python=3.15
   - requests
 
   # For unit tests

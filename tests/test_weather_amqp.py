@@ -138,11 +138,10 @@ class TestDatamartConsumer(object):
         mock_msg.ack.assert_called_once_with()
 
 
-def test_get_queue_name_creates_queues_dir(get_queue_name):
-    with mock.patch('ecget.weather_amqp.os.path.exists', return_value=False):
-        with mock.patch('ecget.weather_amqp.os.mkdir') as mock_mkdir:
-            get_queue_name('foo')
-    mock_mkdir.assert_called_once_with('./queues')
+def test_get_queue_name_creates_queues_dir(get_queue_name, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    get_queue_name('foo')
+    assert (tmp_path / 'queues').is_dir()
 
 
 def test_get_queue_name_creates_queue_file(get_queue_name):

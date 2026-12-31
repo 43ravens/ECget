@@ -105,7 +105,7 @@ class RiverFlow(cliff.command.Command):
         return raw_data
 
     def _calc_daily_avgs(self, raw_data, end_date):
-        tds = raw_data.findAll('td')
+        tds = raw_data.find_all('td')
         timestamps = (td.string for td in tds[::3])
         flows = (td.text for td in tds[1::3])
         data_day = self._read_datestamp(tds[0].string)

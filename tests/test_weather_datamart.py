@@ -49,7 +49,7 @@ def test_filter_match(url, dd_weather):
     dd_weather.url = url
     pattern = (
         r'.-'
-        '([0-1]\d|'
+        r'([0-1]\d|'
         '2[0-3])'
         '00-.'
     )
@@ -72,7 +72,7 @@ def test_filter_no_match(url, dd_weather):
     dd_weather.url = url
     pattern = (
         r'.-'
-        '([0-1]\d|'
+        r'([0-1]\d|'
         '2[0-3])'
         '00-.'
     )
@@ -202,7 +202,7 @@ def test_get_data_element_data_matches_label_regex(
         ])
     mock_root = mock.Mock(iter=mock_root_iter)
     mock_ET.fromstring.return_value = mock_root
-    data = dd_weather.get_data(label_regexs=['rel_\w{3}'])
+    data = dd_weather.get_data(label_regexs=[r'rel_\w{3}'])
     assert data['rel_hum'] == {'value': '100', 'uom': '%'}
 
 
@@ -225,6 +225,6 @@ def test_get_data_element_data_matches_label_and_regex(
         ])
     mock_root = mock.Mock(iter=mock_root_iter)
     mock_ET.fromstring.return_value = mock_root
-    data = dd_weather.get_data('air_temp', label_regexs=['rel_\w{3}'])
+    data = dd_weather.get_data('air_temp', label_regexs=[r'rel_\w{3}'])
     assert data['rel_hum'] == {'value': '100', 'uom': '%'}
     assert data['air_temp'] == {'value': '5.3', 'uom': 'C'}

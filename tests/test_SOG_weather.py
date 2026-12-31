@@ -59,7 +59,6 @@ def yvr_rel_hum():
         mock.Mock(spec=cliff.app.App), [])
 
 
-@pytest.mark.use('cmd_base')
 class TestSOGWeatherCommandBase(object):
     def test_get_parser(self, cmd_base):
         parser = cmd_base.get_parser('ecget wind')
@@ -85,7 +84,6 @@ class TestSOGWeatherCommandBase(object):
         mock_DC().run.assert_called_once_with()
 
 
-@pytest.mark.usefixture('sh_wind')
 class TestSandHeadsWind(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_log_msg_body_to_debug(self, mock_DM, sh_wind, monkeypatch):
@@ -169,7 +167,6 @@ class TestSandHeadsWind(object):
         assert abs(along_wind - expected) < 1e-4
 
 
-@pytest.mark.usefixture('yvr_cf')
 class TestYVRCloudFraction(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_cf, monkeypatch):
@@ -263,7 +260,6 @@ class TestYVRCloudFraction(object):
         assert cf == 7.5
 
 
-@pytest.mark.usefixture('yvr_air_temp')
 class TestYVRAirTemperature(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_air_temp, monkeypatch):
@@ -351,7 +347,6 @@ class TestYVRAirTemperature(object):
         yvr_air_temp.output_results.assert_called_once_with([])
 
 
-@pytest.mark.usefixture('yvr_rel_hum')
 class TestYVRRelativeHumidity(object):
     @mock.patch('ecget.SOG_weather.stevedore.driver.DriverManager')
     def test_handle_msg_log_msg_body_to_debug(self, mock_DM, yvr_rel_hum, monkeypatch):

@@ -166,7 +166,7 @@ class YVRAirTemperature(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )
@@ -217,7 +217,7 @@ class YVRCloudFraction(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )
@@ -267,7 +267,7 @@ class YVRRelativeHumidity(SOGWeatherCommandBase):
         )
         pattern = (
             r'.-'
-            '([0-1]\d|'
+            r'([0-1]\d|'
             '2[0-3])'
             '00-.'
         )

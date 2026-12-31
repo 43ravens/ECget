@@ -129,13 +129,13 @@ class DatamartWeather(DatamartWeatherBase):
         try:
             id_elements = list(root.iter(self.ID_ELEMENTS_TAG))[0]
         except IndexError:
-            self.log.warn(
+            self.log.warning(
                 'no {0.ID_ELEMENTS_TAG} tag found in {0.url}'.format(self))
             return data
         try:
             elements = list(root.iter(self.ELEMENTS_TAG))[0]
         except IndexError:
-            self.log.warn(
+            self.log.warning(
                 'no {0.ELEMENTS_TAG} tag found in {0.url}'.format(self))
             return data
         for name, attrs in interesting(elements):

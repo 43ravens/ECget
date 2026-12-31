@@ -45,7 +45,6 @@ def get_queue_name():
     return ecget.weather_amqp.get_queue_name
 
 
-@pytest.mark.usefixture('consumer')
 class TestDatamartConsumer(object):
     @mock.patch('ecget.weather_amqp.time.time', return_value=1)
     def test_on_consume_ready_calcs_end_time(self, mock_time, consumer):

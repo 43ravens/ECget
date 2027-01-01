@@ -4,13 +4,13 @@ For Developers
 
 If you would like to contribute to ECget directly,
 these instructions should help you get started.
-Bug reports and feature requests are all welcome through the `Bitbucket project`_.
+Bug reports and feature requests are all welcome through the `GitHub repository`_.
 
-.. _Bitbucket project: https://bitbucket.org/douglatornell/ecget
+.. _GitHub repository: https://github.com/43ravens/ECget
 
-Changes to ECget should be submitted as pull requests on `Bitbucket project`_.
+Changes to ECget should be submitted as pull requests on `GitHub repository`_.
 
-Bugs should be files under the `Bitbucket project`_.
+Bugs should be files under the `GitHub repository`_.
 
 .. note::
 
@@ -41,7 +41,7 @@ Thanks to `Richard Jones`_ for those commands.
 
 .. _Richard Jones: http://www.mechanicalcat.net/richard/log/Python/Python_3_3_and_virtualenv
 
-After cloning the source code repo from the `Bitbucket project`_,
+After cloning the source code repo from the `GitHub repository`_,
 the Python packages at the versions used for development at tip can be installed with:
 
 .. code-block:: bash
@@ -53,18 +53,11 @@ Install the ECget package for development with:
 .. code-block:: bash
 
     (ecget)$ cd ecget
-    (ecget)$ pip install -e .
-
-or
-
-.. code-block:: bash
-
-    (ecget)$ cd ecget
-    (ecget)$ python setup.py develop
+    (ecget)$ pip install --editable .
 
 .. note::
 
-    Because ECget uses setuptools entry points for plug-in discovery it is necessary to install the package whenever entry points are changed or added in :file:`setup.py`.
+    Because ECget uses entry points for plug-in discovery it is necessary to install the package whenever entry points are changed or added in :file:`pyproject.toml`.
 
 
 Building Documentation
@@ -107,14 +100,11 @@ The output ends up in :file:`./docs/_build/html/` in your development directory.
 Running Tests
 =============
 
-The test suite for ECget uses pytest_,
-coverage_,
-and tox_.
+The test suite for ECget uses pytest_ and coverage_.
 Installing the development packages via the :file:`requirements.txt` file as described in the :ref:`DevelopmentEnvironment` section above will install those packages and their dependencies.
 
 .. _pytest: http://pytest.org/
 .. _coverage: http://nedbatchelder.com/code/coverage/
-.. _tox: http://tox.testrun.org/
 
 Use the :command:`py.test` command from the top level directory of the Mercurial repository to run the test suite in the development environment:
 
@@ -144,19 +134,4 @@ To gather test coverage data use :command:`coverage run -m py.test` and view the
     -----------------------------------------------------------------------
     TOTAL                         140    122     30     28    12%
 
-The default :program:`coverage` run and report option values are set in the :file:`.coveragerc` file.
-
-Use the :command:`tox` command to run the tests under Python 3.3,
-3.2,
-and 2.7.
-
-.. note::
-
-    You must have all of those versions of Python installed on your system for :program:`tox` to succeed.
-
-To run the tests under a single version of Python,
-specify the appropriate environment when running :command:`tox`:
-
-.. code-block:: bash
-
-    (ecget)$ tox -e py27
+The default :program:`coverage` run and report option values are set in the :file:`pyproject.toml` file.

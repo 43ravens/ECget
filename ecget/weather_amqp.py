@@ -1,19 +1,21 @@
-# Copyright 2014 Doug Latornell and The University of British Columbia
-
+# Copyright 2014 – present by Doug Latornell and The University of British Columbia
+#
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
-
-#    http://www.apache.org/licenses/LICENSE-2.0
-
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Consumer for EC CMC Datamart AMQP topic exchange service.
-"""
+# SPDX-License-Identifier: Apache-2.0
+
+"""Consumer for EC CMC Datamart AMQP topic exchange service."""
+
 import logging
 import os
 import time
@@ -23,9 +25,9 @@ import kombu
 import kombu.exceptions
 import kombu.mixins
 
-
 __all__ = [
-    'DatamartConsumer', 'get_queue_name',
+    "DatamartConsumer",
+    "get_queue_name",
 ]
 
 
@@ -52,17 +54,18 @@ class DatamartConsumer(kombu.mixins.ConsumerMixin):
                        :kbd:`x-expires` queue declaration argument.
     :type queue_expiry: int
     """
+
     CONNECTION = {
-        'transport': 'amqp',
-        'userid': 'anonymous',
-        'password': 'anonymous',
-        'hostname': 'dd.weather.gc.ca',
-        'port': 5672,
-        'virtual_host': '/',
+        "transport": "amqp",
+        "userid": "anonymous",
+        "password": "anonymous",
+        "hostname": "dd.weather.gc.ca",
+        "port": 5672,
+        "virtual_host": "/",
     }
     EXCHANGE = {
-        'name': 'xpublic',
-        'type': 'topic',
+        "name": "xpublic",
+        "type": "topic",
     }
 
     log = logging.getLogger(__name__)
@@ -82,22 +85,18 @@ class DatamartConsumer(kombu.mixins.ConsumerMixin):
         self.queue_expiry = queue_expiry
 
     def on_consume_ready(self, connection, channel, consumers, **kwargs):
-        """Calculate when the consumer should shut itself down.
-        """
+        """Calculate when the consumer should shut itself down."""
         self.end_time = time.time() + self.lifetime
-        self.log.debug(
-            'consumer starting for {.lifetime} sec lifetime'.format(self))
+        self.log.debug("consumer starting for {.lifetime} sec lifetime".format(self))
 
     def on_iteration(self):
-        """Check for consumer shut-down time.
-        """
+        """Check for consumer shut-down time."""
         if time.time() > self.end_time:
-            self.log.debug('consumer lifetime limit reached')
+            self.log.debug("consumer lifetime limit reached")
             self.should_stop = True
 
     def on_consume_end(self, connection, channel):
-        """Close the connection to the server.
-        """
+        """Close the connection to the server."""
         connection.close()
 
     def get_consumers(self, Consumer, channel):
@@ -108,17 +107,17 @@ class DatamartConsumer(kombu.mixins.ConsumerMixin):
         :returns: List containing a configured Consumer instance.
         """
         exchg = self.exchange(channel)
-        self.log.debug('exchange bound to channel: {}'.format(exchg))
+        self.log.debug("exchange bound to channel: {}".format(exchg))
         queue = self.queue(channel)
-        self.log.debug('queue bound to channel: {}'.format(queue))
+        self.log.debug("queue bound to channel: {}".format(queue))
         try:
             queue.queue_declare(passive=True)
-            self.log.debug('queue exists on server')
+            self.log.debug("queue exists on server")
         except kombu.exceptions.ChannelError:
             queue.queue_declare()
-            self.log.debug('queue declared on server')
+            self.log.debug("queue declared on server")
             queue.queue_bind()
-            self.log.debug('queue binding created on server')
+            self.log.debug("queue binding created on server")
         return [
             Consumer(
                 queues=[queue],
@@ -135,8 +134,7 @@ class DatamartConsumer(kombu.mixins.ConsumerMixin):
         message.ack()
 
     def run(self):
-        """Run the consumer.
-        """
+        """Run the consumer."""
         self.connection = kombu.Connection(**self.CONNECTION)
         self.exchange = kombu.Exchange(**self.EXCHANGE)
         self.queue = kombu.Queue(
@@ -145,7 +143,7 @@ class DatamartConsumer(kombu.mixins.ConsumerMixin):
             routing_key=self.routing_key,
         )
         if self.queue_expiry is not None:
-            self.queue.queue_arguments = {'x-expires': self.queue_expiry}
+            self.queue.queue_arguments = {"x-expires": self.queue_expiry}
         super(DatamartConsumer, self).run()
 
 
@@ -180,15 +178,15 @@ def get_queue_name(prefix):
     :returns: Queue name
     :rtype: str
     """
-    queues_dir = os.path.join('.', 'queues')
+    queues_dir = os.path.join(".", "queues")
     if not os.path.exists(queues_dir):
         os.mkdir(queues_dir)
     queue_file = os.path.join(queues_dir, prefix)
     if not os.path.exists(queue_file):
-        queue_name = '.'.join((prefix, str(uuid.uuid4())))
-        with open(queue_file, 'wt') as f:
+        queue_name = ".".join((prefix, str(uuid.uuid4())))
+        with open(queue_file, "wt") as f:
             f.write(queue_name)
     else:
-        with open(queue_file, 'rt') as f:
+        with open(queue_file, "rt") as f:
             queue_name = f.read()
     return queue_name

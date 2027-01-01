@@ -33,7 +33,7 @@ For new and updated tests:
    `@staticmethod` autouse fixtures.
 4. **Callable Stubs**: Prefer named local `def` functions (not `lambda` expressions or
    `unittest.mock.Mock` instances) for `monkeypatch.setattr()` and simple return-value stubs.
-It is sufficient to run the test suite in the `ecget` environment. Do not run `tox`.
+It is sufficient to run the test suite in the `ecget` environment.
 
 ## Git Commits and Remote Actions
 - **Committing:** Agents may commit changes automatically on their working branch once formatting checks and tests pass.
@@ -57,4 +57,4 @@ For non-trivial changes (new features, bug fixes, complex refactors):
 
 ## Safety & Constraints
 - **Environment Isolation:** Do not suggest creating global virtual environments (`venv` or `virtualenv`).
-- **Version Management:** `ecget/__pkg_metadata__.py` is manually edited during releases (and should not be edited during regular feature/bugfix work).
+- **Version Management:** `ecget/__about__.py` is manually edited during releases (and should not be edited during regular feature/bugfix work).

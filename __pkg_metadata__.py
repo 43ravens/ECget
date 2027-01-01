@@ -12,16 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Python packaging metadata for ECget.
-"""
-
+"""Python packaging metadata for ECget."""
 
 __all__ = [
-    'PROJECT', 'DESCRIPTION', 'VERSION', 'DEV_STATUS',
+    "PROJECT",
+    "DESCRIPTION",
+    "VERSION",
+    "DEV_STATUS",
 ]
 
 
-PROJECT = 'ECget'
-DESCRIPTION = 'Get Environment Canada Weather & Hydrometric Data'
-VERSION = '0.5'
-DEV_STATUS = '4 - Beta'
+PROJECT = "ECget"
+DESCRIPTION = "Get Environment Canada Weather & Hydrometric Data"
+VERSION = "0.5"
+DEV_STATUS = "4 - Beta"

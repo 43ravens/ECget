@@ -147,4 +147,3 @@ When you are finished using ECget you can deactivate the environment with:
 .. code-block:: bash
 
     (ecget-venv)$ deactivate
-

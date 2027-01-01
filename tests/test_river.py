@@ -12,11 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Unit tests for ECget river module.
-"""
+"""Unit tests for ECget river module."""
+
 try:
     import unittest.mock as mock
-except ImportError:     # pragma: no cover; happens for Python < 3.3
+except ImportError:  # pragma: no cover; happens for Python < 3.3
     import mock
 
 import arrow
@@ -29,28 +29,30 @@ import stevedore.driver
 @pytest.fixture
 def river_flow():
     import ecget.river
+
     return ecget.river.RiverFlow(mock.Mock(spec=cliff.app.App), [])
 
 
 @pytest.fixture
 def daily_value_mgr():
     import ecget.SOG_formatters
+
     driver = mock.Mock(
-        name='daily_value',
+        name="daily_value",
         obj=ecget.SOG_formatters.DailyValue(),
     )
     return stevedore.driver.DriverManager.make_test_instance(driver)
 
 
 def test_get_parser(river_flow):
-    parser = river_flow.get_parser('ecget river flow')
-    assert parser.prog == 'ecget river flow'
+    parser = river_flow.get_parser("ecget river flow")
+    assert parser.prog == "ecget river flow"
 
 
 def test_take_action_end_date_None(river_flow):
     start_date = arrow.get(2014, 1, 22)
     parsed_args = mock.Mock(
-        station_id='foo',
+        station_id="foo",
         start_date=start_date,
         end_date=None,
     )
@@ -63,7 +65,7 @@ def test_take_action_end_date_None(river_flow):
 
 def test_take_action_interpolate_missing_if_necessary(river_flow):
     parsed_args = mock.Mock(
-        station_id='foo',
+        station_id="foo",
         start_date=arrow.get(2014, 1, 22),
         end_date=arrow.get(2014, 1, 23),
     )
@@ -77,7 +79,7 @@ def test_take_action_interpolate_missing_if_necessary(river_flow):
 
 
 def test_calc_daily_avgs_1_row(river_flow):
-    html = '''
+    html = """
         <table>
           <tr>
             <td>2014-01-21 19:02:00</td>
@@ -85,14 +87,14 @@ def test_calc_daily_avgs_1_row(river_flow):
             <td data-order="3.89">3.89</td>
           </tr>
         </table>
-    '''
-    raw_data = bs4.BeautifulSoup(html, 'html.parser')
+    """
+    raw_data = bs4.BeautifulSoup(html, "html.parser")
     daily_avgs = river_flow._calc_daily_avgs(raw_data, arrow.get(2014, 1, 22))
     assert daily_avgs == [(arrow.get(2014, 1, 21), 4200.0)]
 
 
 def test_calc_daily_avgs_2_rows_1_day(river_flow):
-    html = '''
+    html = """
         <table>
           <tr>
             <td>2014-01-21 19:02:00</td>
@@ -105,14 +107,14 @@ def test_calc_daily_avgs_2_rows_1_day(river_flow):
             <td data-order="0"></td>
           </tr>
         </table>
-    '''
-    raw_data = bs4.BeautifulSoup(html, 'html.parser')
+    """
+    raw_data = bs4.BeautifulSoup(html, "html.parser")
     daily_avgs = river_flow._calc_daily_avgs(raw_data, arrow.get(2014, 1, 22))
     assert daily_avgs == [(arrow.get(2014, 1, 21), 4300.0)]
 
 
 def test_calc_daily_avgs_2_rows_2_days(river_flow):
-    html = '''
+    html = """
         <table>
           <tr>
             <td>2014-01-21 19:02:00</td>
@@ -125,8 +127,8 @@ def test_calc_daily_avgs_2_rows_2_days(river_flow):
             <td data-order="0"></td>
           </tr>
         </table>
-    '''
-    raw_data = bs4.BeautifulSoup(html, 'html.parser')
+    """
+    raw_data = bs4.BeautifulSoup(html, "html.parser")
     daily_avgs = river_flow._calc_daily_avgs(raw_data, arrow.get(2014, 1, 23))
     expected = [
         (arrow.get(2014, 1, 21), 4200.0),
@@ -136,7 +138,7 @@ def test_calc_daily_avgs_2_rows_2_days(river_flow):
 
 
 def test_calc_daily_avgs_end_date(river_flow):
-    html = '''
+    html = """
         <table>
           <tr>
             <td>2014-01-21 19:02:00</td>
@@ -149,22 +151,23 @@ def test_calc_daily_avgs_end_date(river_flow):
             <td data-order="0"></td>
           </tr>
         </table>
-    '''
-    raw_data = bs4.BeautifulSoup(html, 'html.parser')
+    """
+    raw_data = bs4.BeautifulSoup(html, "html.parser")
     daily_avgs = river_flow._calc_daily_avgs(raw_data, arrow.get(2014, 1, 21))
     assert daily_avgs == [(arrow.get(2014, 1, 21), 4200.0)]
 
 
 def test_read_datestamp(river_flow):
-    datestamp = river_flow._read_datestamp('2014-01-22 18:16:42')
+    datestamp = river_flow._read_datestamp("2014-01-22 18:16:42")
     assert datestamp == arrow.get(2014, 1, 22)
 
 
 @pytest.mark.parametrize(
-    'input, expected', [
-        ('4200.0', 4200.0),
-        ('4200.0*', 4200.0),
-    ]
+    "input, expected",
+    [
+        ("4200.0", 4200.0),
+        ("4200.0*", 4200.0),
+    ],
 )
 def test_convert_flow(river_flow, input, expected):
     flow = river_flow._convert_flow(input)
@@ -195,7 +198,8 @@ def test_interpolate_missing_1_day_gap(river_flow):
     expected = (arrow.get(2014, 1, 23), None)
     assert daily_avgs[1] == expected
     river_flow.log.debug.assert_called_once_with(
-        'interpolated average flow for 2014-01-23')
+        "interpolated average flow for 2014-01-23"
+    )
     river_flow._interpolate_values.assert_called_once_with(daily_avgs, 1, 1)
 
 
@@ -213,8 +217,8 @@ def test_interpolate_missing_2_day_gap(river_flow):
     ]
     assert daily_avgs[1:3] == expected
     expected = [
-        mock.call('interpolated average flow for 2014-01-23'),
-        mock.call('interpolated average flow for 2014-01-24'),
+        mock.call("interpolated average flow for 2014-01-23"),
+        mock.call("interpolated average flow for 2014-01-24"),
     ]
     assert river_flow.log.debug.call_args_list == expected
     river_flow._interpolate_values.assert_called_once_with(daily_avgs, 1, 2)
@@ -238,9 +242,9 @@ def test_interpolate_missing_2_gaps(river_flow):
     ]
     assert daily_avgs[4:6] == expected
     expected = [
-        mock.call('interpolated average flow for 2014-01-23'),
-        mock.call('interpolated average flow for 2014-01-26'),
-        mock.call('interpolated average flow for 2014-01-27'),
+        mock.call("interpolated average flow for 2014-01-23"),
+        mock.call("interpolated average flow for 2014-01-26"),
+        mock.call("interpolated average flow for 2014-01-27"),
     ]
     assert river_flow.log.debug.call_args_list == expected
     expected = [
@@ -278,4 +282,4 @@ def test_interpolate_values_2_day_gap(river_flow):
 def test_output_results(daily_value_mgr, river_flow, capsys):
     river_flow._output_results([(arrow.get(2014, 1, 23), 4200.0)])
     out, err = capsys.readouterr()
-    assert out == '2014 01 23 4.200000e+03\n'
+    assert out == "2014 01 23 4.200000e+03\n"

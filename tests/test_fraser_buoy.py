@@ -11,8 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""Unit tests for ECget fraser_buoy module.
-"""
+"""Unit tests for ECget fraser_buoy module."""
+
 try:
     import unittest.mock as mock
 except ImportError:  # pragma: no cover; happens for Python < 3.3
@@ -25,10 +25,10 @@ import pytest
 @pytest.fixture
 def fraser_water():
     import ecget.fraser_buoy
-    return ecget.fraser_buoy.FraserWaterQuality(
-        mock.Mock(spec=cliff.app.App), [])
+
+    return ecget.fraser_buoy.FraserWaterQuality(mock.Mock(spec=cliff.app.App), [])
 
 
 def test_get_parser(fraser_water):
-    parser = fraser_water.get_parser('ecget fraser water quality')
-    assert parser.prog == 'ecget fraser water quality'
+    parser = fraser_water.get_parser("ecget fraser water quality")
+    assert parser.prog == "ecget fraser water quality"

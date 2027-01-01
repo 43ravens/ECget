@@ -53,18 +53,11 @@ Install the ECget package for development with:
 .. code-block:: bash
 
     (ecget)$ cd ecget
-    (ecget)$ pip install -e .
-
-or
-
-.. code-block:: bash
-
-    (ecget)$ cd ecget
-    (ecget)$ python setup.py develop
+    (ecget)$ pip install --editable .
 
 .. note::
 
-    Because ECget uses setuptools entry points for plug-in discovery it is necessary to install the package whenever entry points are changed or added in :file:`setup.py`.
+    Because ECget uses entry points for plug-in discovery it is necessary to install the package whenever entry points are changed or added in :file:`pyproject.toml`.
 
 
 Building Documentation

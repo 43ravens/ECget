@@ -4,13 +4,13 @@ For Developers
 
 If you would like to contribute to ECget directly,
 these instructions should help you get started.
-Bug reports and feature requests are all welcome through the `Bitbucket project`_.
+Bug reports and feature requests are all welcome through the `GitHub repository`_.
 
-.. _Bitbucket project: https://bitbucket.org/douglatornell/ecget
+.. _GitHub repository: https://github.com/43ravens/ECget
 
-Changes to ECget should be submitted as pull requests on `Bitbucket project`_.
+Changes to ECget should be submitted as pull requests on `GitHub repository`_.
 
-Bugs should be files under the `Bitbucket project`_.
+Bugs should be files under the `GitHub repository`_.
 
 .. note::
 
@@ -41,7 +41,7 @@ Thanks to `Richard Jones`_ for those commands.
 
 .. _Richard Jones: http://www.mechanicalcat.net/richard/log/Python/Python_3_3_and_virtualenv
 
-After cloning the source code repo from the `Bitbucket project`_,
+After cloning the source code repo from the `GitHub repository`_,
 the Python packages at the versions used for development at tip can be installed with:
 
 .. code-block:: bash

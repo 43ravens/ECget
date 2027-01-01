@@ -11,13 +11,13 @@ ECget is being developed under Python 3.4 and is tested with Python 2.7.
 Source Code
 ===========
 
-The source code is hosted on Bitbucket: https://bitbucket.org/douglatornell/ecget
+The source code is hosted on GitHub: https://github.com/43ravens/ECget
 
 
 Reporting Bugs
 ==============
 
-Please report bugs through the Bitbucket project: https://bitbucket.org/douglatornell/ecget/issues
+Please report bugs through the GitHub repository: https://github.com/43ravens/ECget/issues
 
 
 Installation
@@ -25,12 +25,12 @@ Installation
 
 The steps to install ECget are:
 
-#. Use Mercurial to clone the project repo from Bitbucket;
+#. Use Git to clone the project repo from GitHub;
    i.e.
 
    .. code-block:: bash
 
-       $ hg clone https://bitbucket.org/douglatornell/ecget
+       $ git clone https://github.com/43ravens/ECget
 
 #. Install the Python packages that ECget depends on.
 #. Install ECget iteself.
@@ -48,12 +48,12 @@ these are the instructions for you:
 
 .. _Anaconda Python: https://store.continuum.io/cshop/anaconda/
 
-#. Use Mercurial to clone the project repo from Bitbucket;
+#. Use Git to clone the project repo from GitHub;
    i.e.
 
    .. code-block:: bash
 
-       $ hg clone https://bitbucket.org/douglatornell/ecget
+       $ git clone https://github.com/43ravens/ECget
 
 #. Use :command:`conda` to install the Python packages that ECget depends on that are part of the Anaconda distribution:
 
@@ -69,7 +69,7 @@ these are the instructions for you:
 
 .. _PyPI: https://pypi.python.org/pypi
 
-#. Use :command:`pip` to install ECget in editable mode so that updates that you pull from the Bitbucket repo will take effect immediately:
+#. Use :command:`pip` to install ECget in editable mode so that updates that you pull from the GitHub repo will take effect immediately:
 
    .. code-block:: bash
 
@@ -79,12 +79,12 @@ these are the instructions for you:
 Install in a New :command:`conda` Environment
 ---------------------------------------------
 
-#. Use Mercurial to clone the project repo from Bitbucket;
+#. Use Git to clone the project repo from GitHub;
    i.e.
 
    .. code-block:: bash
 
-       $ hg clone https://bitbucket.org/douglatornell/ecget
+       $ git clone https://github.com/43ravens/ECget
 
 #. Use :command:`conda` to create a new Python 3.4 environment and install the Python packages that ECget depends on that are part of the Anaconda distribution:
 
@@ -104,7 +104,7 @@ Install in a New :command:`conda` Environment
 
        (ecget)$ pip install arrow cliff kombu
 
-#. Use :command:`pip` to install ECget in editable mode so that updates that you pull from the Bitbucket repo will take effect immediately:
+#. Use :command:`pip` to install ECget in editable mode so that updates that you pull from the GitHub repo will take effect immediately:
 
    .. code-block:: bash
 
@@ -128,15 +128,15 @@ Install in a Python 3.4 Virtual Environment
        $ cd ecget-venv
        $ source bin/activate
 
-#. Use Mercurial to clone the project repo from Bitbucket;
+#. Use Git to clone the project repo from GitHub;
    i.e.
 
    .. code-block:: bash
 
-       (ecget-venv)$ hg clone https://bitbucket.org/douglatornell/ecget
+       (ecget-venv)$ git clone https://github.com/43ravens/ECget
 
 #. Use :command:`pip` to install from PyPI_ the Python packages that ECget depends on,
-    and install ECget in editable mode so that updates that you pull from the Bitbucket repo will take effect immediately:
+    and install ECget in editable mode so that updates that you pull from the GitHub repo will take effect immediately:
 
    .. code-block:: bash
 

@@ -73,6 +73,21 @@ wind = "ecget.weather_datamart:DatamartWeather"
 "SOG.wind.hourly.components" = "ecget.SOG_formatters:HourlyWindComponents"
 
 
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = [
+    "tests",
+]
+
+
+[tool.coverage.run]
+branch = true
+source = ["ecget", "tests"]
+
+[tool.coverage.report]
+show_missing = true
+
+
 [tool.hatch.build.targets.wheel]
 packages = ["ecget"]
 

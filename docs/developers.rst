@@ -134,4 +134,4 @@ To gather test coverage data use :command:`coverage run -m py.test` and view the
     -----------------------------------------------------------------------
     TOTAL                         140    122     30     28    12%
 
-The default :program:`coverage` run and report option values are set in the :file:`.coveragerc` file.
+The default :program:`coverage` run and report option values are set in the :file:`pyproject.toml` file.

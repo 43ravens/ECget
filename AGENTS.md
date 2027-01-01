@@ -33,7 +33,7 @@ For new and updated tests:
    `@staticmethod` autouse fixtures.
 4. **Callable Stubs**: Prefer named local `def` functions (not `lambda` expressions or
    `unittest.mock.Mock` instances) for `monkeypatch.setattr()` and simple return-value stubs.
-It is sufficient to run the test suite in the `ecget` environment. Do not run `tox`.
+It is sufficient to run the test suite in the `ecget` environment.
 
 ## Git Commits and Remote Actions
 - **Committing:** Agents may commit changes automatically on their working branch once formatting checks and tests pass.

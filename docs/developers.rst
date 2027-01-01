@@ -107,14 +107,11 @@ The output ends up in :file:`./docs/_build/html/` in your development directory.
 Running Tests
 =============
 
-The test suite for ECget uses pytest_,
-coverage_,
-and tox_.
+The test suite for ECget uses pytest_ and coverage_.
 Installing the development packages via the :file:`requirements.txt` file as described in the :ref:`DevelopmentEnvironment` section above will install those packages and their dependencies.
 
 .. _pytest: http://pytest.org/
 .. _coverage: http://nedbatchelder.com/code/coverage/
-.. _tox: http://tox.testrun.org/
 
 Use the :command:`py.test` command from the top level directory of the Mercurial repository to run the test suite in the development environment:
 
@@ -145,18 +142,3 @@ To gather test coverage data use :command:`coverage run -m py.test` and view the
     TOTAL                         140    122     30     28    12%
 
 The default :program:`coverage` run and report option values are set in the :file:`.coveragerc` file.
-
-Use the :command:`tox` command to run the tests under Python 3.3,
-3.2,
-and 2.7.
-
-.. note::
-
-    You must have all of those versions of Python installed on your system for :program:`tox` to succeed.
-
-To run the tests under a single version of Python,
-specify the appropriate environment when running :command:`tox`:
-
-.. code-block:: bash
-
-    (ecget)$ tox -e py27

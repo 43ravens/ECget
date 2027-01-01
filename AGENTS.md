@@ -57,4 +57,4 @@ For non-trivial changes (new features, bug fixes, complex refactors):
 
 ## Safety & Constraints
 - **Environment Isolation:** Do not suggest creating global virtual environments (`venv` or `virtualenv`).
-- **Version Management:** `ecget/__pkg_metadata__.py` is manually edited during releases (and should not be edited during regular feature/bugfix work).
+- **Version Management:** `ecget/__about__.py` is manually edited during releases (and should not be edited during regular feature/bugfix work).

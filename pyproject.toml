@@ -21,7 +21,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ECget"
-version = "0.5"
+dynamic = ["version"]
 description = "Get observation data from Environment & Climate Change Canada web services"
 readme = "README.rst"
 requires-python = ">=3.15"
@@ -75,3 +75,6 @@ wind = "ecget.weather_datamart:DatamartWeather"
 
 [tool.hatch.build.targets.wheel]
 packages = ["ecget"]
+
+[tool.hatch.version]
+path = "ecget/__about__.py"

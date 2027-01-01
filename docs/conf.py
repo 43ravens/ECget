@@ -11,8 +11,11 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 
+import importlib.metadata
 import os
 import sys
+import tomllib
+from pathlib import Path
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -42,17 +45,19 @@ templates_path = ["_templates"]
 master_doc = "index"
 
 # General information about the project.
-import __pkg_metadata__
-
-project = __pkg_metadata__.PROJECT
-copyright = "2014, Doug Latornell and The University of British Columbia"
+with Path("../pyproject.toml").open("rb") as f:
+    pkg_info = tomllib.load(f)
+project = pkg_info["project"]["name"]
+author = "Doug Latornell and The University of British Columbia"
+pkg_creation_year = 2014
+copyright = f"{pkg_creation_year} – present by {author}"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
 # built documents.
 #
 # The short X.Y version.
-version = __pkg_metadata__.VERSION
+version = importlib.metadata.version(project)
 # The full version, including alpha/beta/rc tags.
 release = version
 

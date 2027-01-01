@@ -18,16 +18,15 @@
 
 Get Environment Canada weather & hydrometric data.
 
-This module is connected to the `ecget` command via a console_scripts
-entry point in setup.py.
+This module is connected to the `ecget` command via a scripts
+entry point in pyproject.toml.
 """
 
+import importlib.metadata
 import sys
 
 import cliff.app
 import cliff.commandmanager
-
-from ecget import __pkg_metadata__
 
 __all__ = [
     "ECgetApp",
@@ -37,9 +36,10 @@ __all__ = [
 
 class ECgetApp(cliff.app.App):
     def __init__(self):
-        super(ECgetApp, self).__init__(
-            description=__pkg_metadata__.DESCRIPTION,
-            version=__pkg_metadata__.VERSION,
+        pkg_metadata = importlib.metadata.metadata("ECget")
+        super().__init__(
+            description=pkg_metadata["Summary"],
+            version=pkg_metadata["Version"],
             command_manager=cliff.commandmanager.CommandManager("ecget.app"),
         )
 
